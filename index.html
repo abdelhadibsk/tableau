@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Page privée</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:17px/1.45 system-ui,sans-serif;background:light-dark(#fff,#1a1a19);color:light-dark(#111,#f2f2ee)}
+#accueil{max-width:34ch;margin:22vh auto 0;padding:0 24px}
+#accueil.attente{opacity:0;animation:venir 0s .6s forwards}@keyframes venir{to{opacity:1}}
+#accueil h1{font-size:26px;line-height:1.15;margin:0 0 10px;font-weight:600}
+#accueil p{margin:0 0 18px;color:light-dark(#595955,#aeaea6)}
+#accueil button{font:inherit;font-weight:600;min-height:48px;padding:0 18px;border:0;border-radius:4px;background:light-dark(#111,#f2f2ee);color:light-dark(#fff,#1a1a19)}
+#accueil [hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="accueil" class="attente" role="status"><h1 id="titre">Ouverture…</h1><p id="texte"></p><button id="encore" hidden>Réessayer</button></div>
+<noscript>Cette page a besoin de JavaScript.</noscript>
+<script type="module" src="ouvrir.js"></script>
+</body>
+</html>
