@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src intent:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
@@ -19,12 +19,16 @@ body{margin:0;font:17px/1.45 system-ui,sans-serif;background:light-dark(#fff,#1a
 #accueil.attente{opacity:0;animation:venir 0s .6s forwards}@keyframes venir{to{opacity:1}}
 #accueil h1{font-size:26px;line-height:1.15;margin:0 0 10px;font-weight:600}
 #accueil p{margin:0 0 18px;color:light-dark(#595955,#aeaea6)}
-#accueil button{font:inherit;font-weight:600;min-height:48px;padding:0 18px;border:0;border-radius:4px;background:light-dark(#111,#f2f2ee);color:light-dark(#fff,#1a1a19)}
+#accueil button{font:inherit;font-weight:600;min-height:56px;padding:0 18px;border:0;border-radius:4px;background:light-dark(#111,#f2f2ee);color:light-dark(#fff,#1a1a19)}
+#accueil form{display:flex;gap:8px}
+#accueil input{flex:1;min-width:0;box-sizing:border-box;height:56px;padding:0 14px;font:600 26px/1 system-ui,sans-serif;letter-spacing:.12em;border:2px solid light-dark(#111,#f2f2ee);border-radius:4px;background:transparent;color:inherit}
+#accueil input::placeholder{color:inherit;opacity:.3}
+#accueil a{display:inline-block;padding:14px 0;color:inherit}
 #accueil [hidden]{display:none}
 </style>
 </head>
 <body>
-<div id="accueil" class="attente" role="status"><h1 id="titre">Ouverture…</h1><p id="texte"></p><button id="encore" hidden>Réessayer</button></div>
+<div id="accueil" class="attente"><div role="status"><h1 id="titre">Ouverture…</h1><p id="texte"></p></div><button id="encore" hidden>Réessayer</button></div>
 <noscript>Cette page a besoin de JavaScript.</noscript>
 <script type="module" src="ouvrir.js"></script>
 </body>
